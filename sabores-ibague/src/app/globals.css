@@ -2517,3 +2517,136 @@ footer {
 }
 /* Scalloped edge above the yellow hero (the same fringe, flipped). */
 .fringe-top { transform: scaleY(-1); }
+
+/* --- "mejores ..." guides: live place list (blog/[slug]/page.tsx) -------- */
+.gp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+.gp-place {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem 1.1rem;
+  scroll-margin-top: 1rem;
+}
+.gp-place h2 {
+  font-size: clamp(1.2rem, 3vw, 1.4rem);
+  line-height: 1.25;
+  margin: 0 0 0.7rem;
+  color: var(--text);
+}
+.gp-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--surface-sunk);
+  margin: 0 0 0.7rem;
+}
+.blog-page p.gp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-mute);
+}
+.blog-page .gp-facts {
+  list-style: none;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+.gp-facts li + li { margin-top: 0.15rem; }
+.blog-page p.gp-blurb {
+  margin: 0.7rem 0 0.2rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+.gp-menu { margin: 0.7rem 0 0; }
+.blog-page p.gp-menu-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  line-height: 1.4;
+}
+.gp-menu ul { list-style: none; margin: 0; padding: 0; }
+.gp-menu li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+.gp-menu li:last-child { border-bottom: 0; }
+.gp-menu-price {
+  flex: none;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.gp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+}
+.gp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.gp-btn-wa { font-size: 0.9rem; padding: 0.5rem 1.05rem; }
+.gp-btn-ficha { background: var(--achiote); color: #FFF8EA; }
+.gp-btn-ficha:hover { background: var(--achiote-deep); }
+.gp-btn-maps {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.gp-btn-maps:hover { border-color: var(--achiote); color: var(--achiote); }
+.gp-section { margin: 2rem 0 0; }
+.gp-section h2 {
+  font-size: clamp(1.3rem, 2.6vw, 1.55rem);
+  color: var(--text);
+  margin: 0 0 0.75rem;
+}
+.gp-hoods, .gp-related {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+.gp-hoods a, .gp-related a { color: var(--achiote); font-weight: 600; }
+.gp-faq { margin: 0 0 1rem; }
+.gp-faq h3 {
+  font-size: 1.02rem;
+  line-height: 1.35;
+  margin: 0 0 0.3rem;
+  color: var(--text);
+}
+.blog-page .gp-faq p { margin: 0; }

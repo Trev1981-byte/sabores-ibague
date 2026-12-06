@@ -170,7 +170,7 @@ export async function getApprovedRestaurantsByCategory(
 const NON_MEAL_PATTERN =
   /\b(gaseosas?|coca|cola|kola|pepsi|sprite|fanta|postobon|jugos?|limonadas?|aguas?|agua|tintos?|cafe|cafes|avena|cerveza|cervezas|bebidas?|malteadas?|te|mekato|adicional|adicion|extra|porcion|porciones|arroz|ensalada|papas? a la francesa|papas? fritas?|papitas?|francesa|yuca|platano|tajadas?)\b/;
 
-function isMealName(name: string): boolean {
+export function isMealName(name: string): boolean {
   // A "+" means a combo ("Huevos + arepa + café", "Alitas + papas"): a meal
   // even though it mentions a drink or a side.
   if (name.includes("+")) return true;
@@ -210,6 +210,43 @@ export async function getMenuStartPrices(
     }
   }
   return cheapest;
+}
+
+/** One menu line, as the guide pages need it. */
+export type GuideMenuItem = { restaurant_id: string; name: string; price: number | null };
+
+/**
+ * Menu lines for a batch of restaurants in one query, in each restaurant's
+ * display order, grouped by restaurant id. Used by the "mejores" guides so
+ * a guide with a dozen places costs one menu query instead of a dozen.
+ */
+export async function getMenuItemsForRestaurants(
+  restaurantIds: string[]
+): Promise<Record<string, GuideMenuItem[]>> {
+  if (restaurantIds.length === 0) return {};
+
+  const { data, error } = await supabase
+    .from("menu_items")
+    .select("restaurant_id, name, price")
+    .in("restaurant_id", restaurantIds)
+    .order("sort_order", { ascending: true })
+    .order("id", { ascending: true });
+
+  if (error) {
+    console.error("getMenuItemsForRestaurants failed:", error.message);
+    return {};
+  }
+
+  const byRestaurant: Record<string, GuideMenuItem[]> = {};
+  for (const row of (data ?? []) as { restaurant_id: string; name: string; price: number | null }[]) {
+    const price = row.price === null ? null : Number(row.price);
+    (byRestaurant[row.restaurant_id] ??= []).push({
+      restaurant_id: row.restaurant_id,
+      name: row.name,
+      price: price !== null && Number.isFinite(price) ? price : null,
+    });
+  }
+  return byRestaurant;
 }
 
 /** How many approved restaurants each category has in a city, keyed by category id — for the "N lugares" label on the home cards. */

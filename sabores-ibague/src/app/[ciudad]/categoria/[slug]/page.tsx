@@ -33,6 +33,22 @@ function isNewListing(createdAt: string): boolean {
   return ageMs < NEW_BADGE_DAYS * 24 * 60 * 60 * 1000;
 }
 
+const CLICKABLE_SEO: Record<
+  string,
+  { title: (n: number, city: string) => string; description: (n: number, city: string) => string }
+> = {
+  hamburguesas: {
+    title: (n, city) => `Hamburguesas en ${city}: ${n} lugares, menú y domicilio`,
+    description: (n, city) =>
+      `${n} hamburgueserías aprobadas en ${city} con menú y precios, barrio, horario, domicilio y WhatsApp directo. Compara y pide sin intermediarios.`,
+  },
+  pizza: {
+    title: (n, city) => `Pizza en ${city}: ${n} pizzerías con menú y WhatsApp`,
+    description: (n, city) =>
+      `${n} pizzerías aprobadas en ${city} con menú, barrio, horario, domicilio y contacto directo por WhatsApp. Compara opciones y pide sin intermediarios.`,
+  },
+};
+
 // Every category used to inherit the site-wide "Colcocina" title, which
 // meant a search for "hamburguesas Ibagué" had nothing on the page itself
 // to match against. Each category now gets its own title and description,
@@ -55,11 +71,22 @@ export async function generateMetadata({
   const count = restaurants.length;
   const categoryLower = category.label.toLowerCase();
 
-  const title = `${category.label} en ${city.name} — Colcocina`;
-  const description =
+  let title = `${category.label} en ${city.name} — Colcocina`;
+  let description =
     count > 0
       ? `${count} ${count === 1 ? "lugar verificado" : "lugares verificados"} de ${categoryLower} en ${city.name}: teléfono, WhatsApp y menú, todo en un solo lugar.`
       : `Descubre los mejores lugares de ${categoryLower} en ${city.name} — teléfono, WhatsApp y menú.`;
+
+  // The two categories that show up often in Google but get almost no
+  // clicks ("hamburguesas ibague", "pizza ibague") get a title and
+  // description that say what a visitor gets: how many places, menu,
+  // delivery/WhatsApp. The count comes from the database, so it stays true
+  // as places are added. Both stay under 60 / 155 characters.
+  const clickable = count > 0 ? CLICKABLE_SEO[category.slug] : undefined;
+  if (clickable) {
+    title = clickable.title(count, city.name);
+    description = clickable.description(count, city.name);
+  }
   const url = `${SITE_URL}/${city.slug}/categoria/${category.slug}`;
 
   return {

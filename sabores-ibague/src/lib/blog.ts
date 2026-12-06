@@ -1,9 +1,11 @@
-// SEO landing-page content for Colcocina's blog — one article per category,
-// written by hand from real listings already in the database. This is
-// static content (not fetched from Supabase), so adding a new article later
-// is just: add one more object here, in the same shape, and it goes live at
-// /<ciudad>/blog/<slug> and gets automatically cross-linked from its
-// matching category page.
+// SEO landing-page content for Colcocina's blog — one guide per category.
+// This file holds only the editorial frame (title, meta tags, intro text,
+// related guides). The list of restaurants on each guide is NOT here: the
+// page reads every approved restaurant in `categorySlug` from Supabase, so
+// a new restaurant shows up on its guide without touching this file.
+// Adding a new guide is: add one more object here, in the same shape, and
+// it goes live at /<ciudad>/blog/<slug> and gets automatically cross-linked
+// from its matching category page.
 //
 // A note on honesty: `note` for each pick is written from what's already in
 // that restaurant's own listing (blurb, neighborhood, service options) —
@@ -26,11 +28,28 @@ export type BlogPost = {
   categorySlug: string;
   categoryLabel: string;
   title: string;
+  /** The phrase people search for, e.g. "perros calientes en Ibagué". */
+  searchPhrase: string;
+  /** Capitalised food name used in photo alt text ("Perros calientes en <lugar>, <barrio>, Ibagué"). */
+  altLabel: string;
+  /** FAQ question about price, answered from menu_items. Leave out when menu prices wouldn't answer it. */
+  priceQuestion?: string;
+  /** Regex (case/accent-insensitive) a menu line must match to count in the price FAQ,
+   *  so "¿Cuánto cuesta un perro caliente?" isn't answered with a steak. Omit to use every meal. */
+  priceItemPattern?: string;
+  /** Slugs of 2-3 related guides, linked at the bottom of the page. */
+  related: string[];
+  /** Max 60 characters. */
   metaTitle: string;
+  /** Max 155 characters once "{n}" (live number of places) is filled in. */
   metaDescription: string;
   introBefore: string;
   introLinkText: string;
   introAfter: string;
+  /** Legacy hand-written picks. The guide page now lists every approved
+   *  restaurant in the category straight from Supabase (see src/lib/guide.ts),
+   *  so this is no longer rendered; it is kept only as a record of the
+   *  earlier editorial notes. */
   picks: BlogPick[];
 };
 
@@ -41,14 +60,18 @@ export const BLOG_POSTS: BlogPost[] = [
     categorySlug: "almuerzos",
     categoryLabel: "Almuerzos",
     title: "Almuerzo ejecutivo económico en Ibagué: dónde comer barato y bien",
-    metaTitle: "Almuerzo Ejecutivo Económico en Ibagué | Colcocina",
+    searchPhrase: "almuerzo ejecutivo económico en Ibagué",
+    altLabel: "Almuerzo ejecutivo",
+    priceQuestion: "¿Cuánto cuesta un almuerzo ejecutivo en Ibagué?",
+    related: ["mejores-asaderos-pollo-ibague", "tamal-tolimense-domicilio-ibague", "mejores-arepas-ibague"],
+    metaTitle: "Almuerzo ejecutivo económico en Ibagué: precios | Colcocina",
     metaDescription:
-      "Dónde comer un buen corrientazo en Ibagué sin gastar de más — restaurantes reales, precios claros y contacto directo por WhatsApp.",
+      "{n} lugares de almuerzo ejecutivo en Ibagué con precios del menú, horarios, domicilio y WhatsApp. Por barrio y sin pagos por aparecer.",
     introBefore:
-      "Si trabajas en el centro de Ibagué y ya te cansaste de comer lo mismo todos los días, en el ",
+      "Buscar un almuerzo ejecutivo económico en Ibagué suele significar adivinar el precio hasta que llega la cuenta. Por eso reunimos aquí los restaurantes aprobados en el ",
     introLinkText: "directorio de almuerzos de Colcocina",
     introAfter:
-      " puedes ver, en un solo lugar, los restaurantes de la ciudad que sirven un corrientazo decente sin que te toque adivinar el precio hasta que llega la cuenta. Aquí te contamos cuáles hemos ido revisando y qué los hace distintos.",
+      ", cada uno con su barrio, dirección, horario y los platos que ya publicó con precio, para que compares antes de salir. Los destacados aparecen primero y el resto sigue en orden alfabético; más abajo también los agrupamos por barrio. Los datos salen de las fichas de cada restaurante: si algo falta, es porque el negocio aún no lo ha registrado y preferimos dejarlo vacío antes que inventarlo. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado.",
     picks: [
       {
         name: "Sipote Cazuela",
@@ -86,13 +109,19 @@ export const BLOG_POSTS: BlogPost[] = [
     categorySlug: "perros",
     categoryLabel: "Perros",
     title: "Los mejores perros calientes de Ibagué",
-    metaTitle: "Los Mejores Perros Calientes de Ibagué | Colcocina",
+    searchPhrase: "perros calientes en Ibagué",
+    altLabel: "Perros calientes",
+    priceQuestion: "¿Cuánto cuesta un perro caliente en Ibagué?",
+    priceItemPattern: "perro|hot ?dog|choripan",
+    related: ["mejores-salchipapas-ibague", "mejores-empanadas-ibague", "mejores-arepas-ibague"],
+    metaTitle: "Perros calientes en Ibagué: precios y domicilio | Colcocina",
     metaDescription:
-      "Los perros calientes más recomendados de Ibagué: dirección, barrio y qué los hace diferentes. Sin pauta, sin ranking pagado.",
-    introBefore: "Ibagué tiene su propia cultura de perro caliente de esquina, y en el ",
+      "{n} lugares de perros calientes en Ibagué con precios, barrio, horario, domicilio y WhatsApp. Sin pagos por aparecer en la lista.",
+    introBefore:
+      "Si buscas perros calientes en Ibagué, aquí tienes los lugares aprobados en el ",
     introLinkText: "directorio de perros calientes de Colcocina",
     introAfter:
-      " reunimos los puntos que la gente de la ciudad más menciona — desde el clásico armado hasta las versiones gigantes que ya son casi una atracción.",
+      ", cada uno con su barrio, dirección, horario, platos con precio y contacto directo cuando el negocio ya los publicó. Primero van los destacados y luego el resto, en orden alfabético, y abajo puedes verlos agrupados por barrio para encontrar uno cerca de ti. Todo sale de las fichas de los restaurantes; lo que no está publicado simplemente no lo mostramos. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado: lo que ves es lo que hay, sin ranking patrocinado.",
     picks: [
       {
         name: "Bulldog Hotdog",
@@ -137,13 +166,19 @@ export const BLOG_POSTS: BlogPost[] = [
     categorySlug: "salchipapas",
     categoryLabel: "Salchipapas",
     title: "Las mejores salchipapas de Ibagué",
-    metaTitle: "Las Mejores Salchipapas de Ibagué | Colcocina",
+    searchPhrase: "salchipapas en Ibagué",
+    altLabel: "Salchipapas",
+    priceQuestion: "¿Cuánto cuesta una salchipapa en Ibagué?",
+    priceItemPattern: "salchi",
+    related: ["mejores-perros-calientes-ibague", "mejores-asaderos-pollo-ibague", "mejores-empanadas-ibague"],
+    metaTitle: "Salchipapas en Ibagué: precios y domicilio | Colcocina",
     metaDescription:
-      "Dónde comer las mejores salchipapas de Ibagué por barrio, con pedidos directos por WhatsApp y sin comisión de por medio.",
-    introBefore: "La salchipapa es casi un deporte nacional en Ibagué, y en el ",
+      "{n} lugares de salchipapas en Ibagué con precios, barrio, horario, domicilio y pedido por WhatsApp. Sin pagos por aparecer.",
+    introBefore:
+      "Si quieres salchipapas en Ibagué, esta guía reúne los lugares aprobados en el ",
     introLinkText: "directorio de salchipapas de Colcocina",
     introAfter:
-      " puedes ver quién las prepara en cada sector de la ciudad, con pedido directo por WhatsApp cuando el negocio lo ofrece.",
+      ": barrio, dirección, horario, platos con precio y pedido directo por WhatsApp cuando el negocio lo ofrece. Los destacados aparecen primero y el resto sigue en orden alfabético; más abajo también los agrupamos por barrio. Los datos salen de las fichas de cada restaurante: si algo falta, es porque el negocio aún no lo ha registrado y preferimos dejarlo vacío antes que inventarlo. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado.",
     picks: [
       {
         name: "Pottatoēss",
@@ -181,13 +216,19 @@ export const BLOG_POSTS: BlogPost[] = [
     categorySlug: "pollo",
     categoryLabel: "Pollo",
     title: "Los mejores asaderos de pollo en Ibagué",
-    metaTitle: "Los Mejores Asaderos de Pollo en Ibagué | Colcocina",
+    searchPhrase: "asaderos de pollo en Ibagué",
+    altLabel: "Pollo asado",
+    priceQuestion: "¿Cuánto cuesta el pollo asado en Ibagué?",
+    priceItemPattern: "pollo|alita|broaster|pechuga|muslo",
+    related: ["almuerzo-ejecutivo-economico-ibague", "mejores-salchipapas-ibague", "mejores-perros-calientes-ibague"],
+    metaTitle: "Asaderos de pollo en Ibagué: precios y domicilio | Colcocina",
     metaDescription:
-      "Los asaderos de pollo asado y broaster mejor calificados de Ibagué, con dirección, barrio y contacto directo por WhatsApp o teléfono.",
+      "{n} asaderos de pollo en Ibagué con precios, barrio, horario, domicilio y contacto directo por WhatsApp. Sin pagos por aparecer.",
     introBefore:
-      "El pollo asado de barrio sigue siendo el almuerzo familiar por excelencia en Ibagué. En el ",
+      "Para elegir entre los asaderos de pollo en Ibagué conviene ver el barrio, el horario y si hay domicilio antes de salir de casa. Esta guía reúne los lugares aprobados en el ",
     introLinkText: "directorio de asaderos de Colcocina",
-    introAfter: " están los que la ciudad reconoce, con su barrio y forma de contacto directo.",
+    introAfter:
+      ", con su dirección, platos con precio y contacto directo cuando el negocio ya los publicó. Primero van los destacados y luego el resto, en orden alfabético, y abajo puedes verlos agrupados por barrio para encontrar uno cerca de ti. Todo sale de las fichas de los restaurantes; lo que no está publicado simplemente no lo mostramos. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado: lo que ves es lo que hay, sin ranking patrocinado.",
     picks: [
       {
         name: "Asadero ToliPollo",
@@ -225,13 +266,19 @@ export const BLOG_POSTS: BlogPost[] = [
     categorySlug: "tamales",
     categoryLabel: "Tamales",
     title: "Dónde comprar tamal tolimense a domicilio en Ibagué",
-    metaTitle: "Tamal Tolimense a Domicilio en Ibagué | Colcocina",
+    searchPhrase: "tamal tolimense a domicilio en Ibagué",
+    altLabel: "Tamales",
+    priceQuestion: "¿Cuánto cuesta un tamal tolimense en Ibagué?",
+    priceItemPattern: "tamal",
+    related: ["mejores-arepas-ibague", "almuerzo-ejecutivo-economico-ibague", "mejores-empanadas-ibague"],
+    metaTitle: "Tamal tolimense a domicilio en Ibagué | Colcocina",
     metaDescription:
-      "Dónde comprar tamal tolimense en Ibagué con domicilio real — y cuáles negocios son solo para recoger. Contacto directo, sin intermediarios.",
+      "{n} lugares de tamal tolimense en Ibagué: cuáles hacen domicilio, precios del menú, barrio, horario y WhatsApp. Sin pagos por aparecer.",
     introBefore:
-      "El tamal tolimense es una de las cosas que Ibagué hace mejor que nadie, y varios negocios de la ciudad ya lo reparten a domicilio. En el ",
+      "Si quieres pedir tamal tolimense a domicilio en Ibagué, primero conviene saber quién entrega a tu casa y quién solo vende para recoger. Esta guía reúne los lugares aprobados en el ",
     introLinkText: "directorio de tamales de Colcocina",
-    introAfter: " puedes ver cuáles sí entregan a tu casa y cuáles son solo para recoger.",
+    introAfter:
+      ", con barrio, dirección, horario, servicios (domicilio, para llevar o en el sitio) y contacto directo cuando están publicados. Los destacados aparecen primero y el resto sigue en orden alfabético; más abajo también los agrupamos por barrio. Los datos salen de las fichas de cada restaurante: si algo falta, es porque el negocio aún no lo ha registrado y preferimos dejarlo vacío antes que inventarlo. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado.",
     picks: [
       {
         name: "Tamales de la Gobernación",
@@ -269,13 +316,19 @@ export const BLOG_POSTS: BlogPost[] = [
     categorySlug: "empanadas",
     categoryLabel: "Empanadas",
     title: "Las mejores empanadas de Ibagué",
-    metaTitle: "Las Mejores Empanadas de Ibagué | Colcocina",
+    searchPhrase: "empanadas en Ibagué",
+    altLabel: "Empanadas",
+    priceQuestion: "¿Cuánto cuestan las empanadas en Ibagué?",
+    priceItemPattern: "empanada",
+    related: ["mejores-arepas-ibague", "tamal-tolimense-domicilio-ibague", "mejores-perros-calientes-ibague"],
+    metaTitle: "Empanadas en Ibagué: dónde comprar, por barrio | Colcocina",
     metaDescription:
-      "Las empanadas mejor recomendadas de Ibagué, con barrio, precio aproximado y contacto directo del negocio.",
+      "{n} lugares de empanadas en Ibagué con barrio, dirección, horario y contacto directo por WhatsApp. Sin pagos por aparecer en la lista.",
     introBefore:
-      "En cada esquina de Ibagué hay una empanada distinta, pero algunas se han ganado fama propia en la ciudad. En el ",
+      "Para encontrar empanadas en Ibagué, esta guía reúne los lugares aprobados en el ",
     introLinkText: "directorio de empanadas de Colcocina",
-    introAfter: " reunimos las que más se repiten en recomendaciones locales.",
+    introAfter:
+      ", cada uno con su barrio, dirección, horario y contacto directo cuando el negocio ya los publicó. Primero van los destacados y luego el resto, en orden alfabético, y abajo puedes verlos agrupados por barrio para encontrar uno cerca de ti. Todo sale de las fichas de los restaurantes; lo que no está publicado simplemente no lo mostramos. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado: lo que ves es lo que hay, sin ranking patrocinado.",
     picks: [
       {
         name: "Yel Cóctel",
@@ -313,13 +366,19 @@ export const BLOG_POSTS: BlogPost[] = [
     categorySlug: "arepas",
     categoryLabel: "Arepas",
     title: "Las mejores arepas de Ibagué",
-    metaTitle: "Las Mejores Arepas de Ibagué | Colcocina",
+    searchPhrase: "arepas en Ibagué",
+    altLabel: "Arepas",
+    priceQuestion: "¿Cuánto cuestan las arepas en Ibagué?",
+    priceItemPattern: "arepa",
+    related: ["mejores-empanadas-ibague", "tamal-tolimense-domicilio-ibague", "cafeterias-especialidad-ibague"],
+    metaTitle: "Arepas en Ibagué: dónde comer, precios y barrios | Colcocina",
     metaDescription:
-      "Dónde comer arepas en Ibagué: rellenas, asadas al carbón o de chocolo dulce. Barrio, especialidad y contacto directo de cada negocio.",
+      "{n} lugares de arepas en Ibagué con precios del menú, barrio, horario y WhatsApp. Sin pagos por aparecer en la lista.",
     introBefore:
-      "La arepa en Ibagué va mucho más allá del desayuno — hay negocios de barrio con años de tradición y otros que la llevan a versiones más grandes para compartir. En el ",
+      "Si buscas arepas en Ibagué, aquí tienes los lugares aprobados en el ",
     introLinkText: "directorio de arepas de Colcocina",
-    introAfter: " puedes ver las opciones de la ciudad, con su especialidad y su barrio.",
+    introAfter:
+      ", cada uno con su barrio, dirección, horario, platos con precio y contacto directo cuando el negocio ya los publicó. Los destacados aparecen primero y el resto sigue en orden alfabético; más abajo también los agrupamos por barrio. Los datos salen de las fichas de cada restaurante: si algo falta, es porque el negocio aún no lo ha registrado y preferimos dejarlo vacío antes que inventarlo. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado.",
     picks: [
       {
         name: "Arepas Doña Estella",
@@ -357,13 +416,17 @@ export const BLOG_POSTS: BlogPost[] = [
     categorySlug: "cafe",
     categoryLabel: "Café",
     title: "Cafeterías de especialidad en Ibagué",
-    metaTitle: "Cafeterías de Especialidad en Ibagué | Colcocina",
+    searchPhrase: "cafeterías de especialidad en Ibagué",
+    altLabel: "Café",
+    related: ["mejores-arepas-ibague", "mejores-empanadas-ibague", "almuerzo-ejecutivo-economico-ibague"],
+    metaTitle: "Cafeterías de especialidad en Ibagué: por barrio | Colcocina",
     metaDescription:
-      "Las mejores cafeterías de especialidad de Ibagué: café de origen del Tolima, métodos de preparación y ambiente. Barrio y contacto directo.",
+      "{n} cafeterías y cafés en Ibagué con barrio, dirección, horario y contacto directo. Sin pagos por aparecer en la lista.",
     introBefore:
-      "El café de especialidad ya tiene su propia escena en Ibagué, con negocios que trabajan directamente con caficultores del Tolima. En el ",
+      "Si buscas cafeterías de especialidad en Ibagué, esta guía reúne los lugares de café aprobados en el ",
     introLinkText: "directorio de cafés de Colcocina",
-    introAfter: " reunimos las cafeterías de la ciudad que se toman el café en serio.",
+    introAfter:
+      ", cada uno con su barrio, dirección, horario y contacto directo cuando el negocio ya los publicó. Primero van los destacados y luego el resto, en orden alfabético, y abajo puedes verlos agrupados por barrio para encontrar uno cerca de ti. Todo sale de las fichas de los restaurantes; lo que no está publicado simplemente no lo mostramos. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado: lo que ves es lo que hay, sin ranking patrocinado.",
     picks: [
       {
         name: "Jus'so Café",
@@ -411,4 +474,11 @@ export function getBlogPostByCategorySlug(
   return BLOG_POSTS.find(
     (post) => post.citySlug === citySlug && post.categorySlug === categorySlug
   );
+}
+
+/** The 2-3 guides listed in a post's "related" field, in that order. */
+export function getRelatedPosts(post: BlogPost): BlogPost[] {
+  return post.related
+    .map((slug) => getBlogPostBySlug(post.citySlug, slug))
+    .filter((p): p is BlogPost => p !== undefined);
 }
