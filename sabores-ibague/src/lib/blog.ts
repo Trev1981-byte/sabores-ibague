@@ -550,3 +550,8 @@ export function getRelatedPosts(post: BlogPost): BlogPost[] {
     .map((slug) => getBlogPostBySlug(post.citySlug, slug))
     .filter((p): p is BlogPost => p !== undefined);
 }
+
+/** Every post for a city, in the order they appear in BLOG_POSTS. */
+export function getBlogPostsForCity(citySlug: string): BlogPost[] {
+  return BLOG_POSTS.filter((post) => post.citySlug === citySlug);
+}

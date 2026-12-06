@@ -1,3 +1,4 @@
+import { getBlogPostsForCity } from "@/lib/blog";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -46,6 +47,7 @@ export default async function GuidesIndexPage({
   const { ciudad } = await params;
   const city = getCityBySlug(ciudad);
   const guides = city ? getGuidesForCity(city.slug) : [];
+  const dishGuides = city ? getBlogPostsForCity(city.slug) : [];
 
   if (!city || guides.length === 0) {
     notFound();
@@ -69,6 +71,20 @@ export default async function GuidesIndexPage({
         </Link>
         <TikTokFollow source="guias_index" />
       </div>
+
+      {dishGuides.length > 0 && (
+        <>
+          <h2 className="guide-index-subtitle">Lo mejor de {city.name}, plato por plato</h2>
+          <ul className="home-guide-links">
+            {dishGuides.map((guide) => (
+              <li key={guide.slug}>
+                <Link href={`/${city.slug}/blog/${guide.slug}`}>{guide.title}</Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className="guide-index-subtitle">Más guías</h2>
+        </>
+      )}
 
       <ul className="guide-list">
         {guides.map((guide) => (

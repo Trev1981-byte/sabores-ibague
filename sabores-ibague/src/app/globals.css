@@ -2650,3 +2650,31 @@ footer {
   color: var(--text);
 }
 .blog-page .gp-faq p { margin: 0; }
+
+/* Links to the "mejores ..." guides (home page + /guias index). */
+.home-guide-links {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.home-guide-links a {
+  display: block;
+  padding: 0.7rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.home-guide-links a:hover { border-color: var(--achiote); color: var(--achiote); }
+.guide-index-subtitle {
+  font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+  color: var(--text);
+  margin: 2rem 0 0.75rem;
+}
+@media (min-width: 700px) {
+  .home-guide-links { grid-template-columns: 1fr 1fr; }
+}

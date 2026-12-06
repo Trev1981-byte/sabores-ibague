@@ -11,6 +11,7 @@ import {
 } from "@/lib/queries";
 import { getCityBySlug } from "@/lib/cities";
 import { getCityHomeContent } from "@/lib/cityHome";
+import { getBlogPostsForCity } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
 // Always fetch fresh from Supabase on every visit instead of freezing the
@@ -95,6 +96,10 @@ export default async function CityHome({
     content?.lede ??
     `Tamales, salchipapas, almuerzos corrientes, la parrilla del barrio — encuentra dónde comer en ${city.name}, por categoría.`;
 
+  // The "mejores ..." guides, linked straight from the home page so they
+  // are one click from the most-crawled page on the site.
+  const blogGuides = getBlogPostsForCity(city.slug);
+
   // FAQPage structured data, built from the same list the visible FAQ
   // renders, so Google only ever sees questions that are on the page.
   const faqJsonLd = content && {
@@ -146,6 +151,19 @@ export default async function CityHome({
           </>
         )}
       </CategoryGrid>
+
+      {blogGuides.length > 0 && (
+        <section className="wrap home-copy home-guides" aria-labelledby="home-guides-title">
+          <h2 id="home-guides-title">Guías: lo mejor de {city.name}, plato por plato</h2>
+          <ul className="home-guide-links">
+            {blogGuides.map((guide) => (
+              <li key={guide.slug}>
+                <Link href={`/${city.slug}/blog/${guide.slug}`}>{guide.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="strip">
         <div className="wrap strip-grid">
