@@ -37,6 +37,10 @@ export type BlogPost = {
   /** Regex (case/accent-insensitive) a menu line must match to count in the price FAQ,
    *  so "¿Cuánto cuesta un perro caliente?" isn't answered with a steak. Omit to use every meal. */
   priceItemPattern?: string;
+  /** Restaurants (by slug) to leave off this guide although the directory files them
+   *  under its category, e.g. a salchipapa specialist listed under hamburguesas. Remove an
+   *  entry once the restaurant's category is corrected in Supabase. */
+  excludeSlugs?: string[];
   /** Slugs of 2-3 related guides, linked at the bottom of the page. */
   related: string[];
   /** Max 60 characters. */
@@ -113,7 +117,7 @@ export const BLOG_POSTS: BlogPost[] = [
     altLabel: "Perros calientes",
     priceQuestion: "¿Cuánto cuesta un perro caliente en Ibagué?",
     priceItemPattern: "perro|hot ?dog|choripan",
-    related: ["mejores-salchipapas-ibague", "mejores-empanadas-ibague", "mejores-arepas-ibague"],
+    related: ["mejores-salchipapas-ibague", "mejores-hamburguesas-ibague", "mejores-arepas-ibague"],
     metaTitle: "Perros calientes en Ibagué: precios y domicilio | Colcocina",
     metaDescription:
       "{n} lugares de perros calientes en Ibagué con precios, barrio, horario, domicilio y WhatsApp. Sin pagos por aparecer en la lista.",
@@ -170,7 +174,7 @@ export const BLOG_POSTS: BlogPost[] = [
     altLabel: "Salchipapas",
     priceQuestion: "¿Cuánto cuesta una salchipapa en Ibagué?",
     priceItemPattern: "salchi",
-    related: ["mejores-perros-calientes-ibague", "mejores-asaderos-pollo-ibague", "mejores-empanadas-ibague"],
+    related: ["mejores-perros-calientes-ibague", "mejores-hamburguesas-ibague", "mejores-asaderos-pollo-ibague"],
     metaTitle: "Salchipapas en Ibagué: precios y domicilio | Colcocina",
     metaDescription:
       "{n} lugares de salchipapas en Ibagué con precios, barrio, horario, domicilio y pedido por WhatsApp. Sin pagos por aparecer.",
@@ -370,7 +374,7 @@ export const BLOG_POSTS: BlogPost[] = [
     altLabel: "Arepas",
     priceQuestion: "¿Cuánto cuestan las arepas en Ibagué?",
     priceItemPattern: "arepa",
-    related: ["mejores-empanadas-ibague", "tamal-tolimense-domicilio-ibague", "cafeterias-especialidad-ibague"],
+    related: ["mejores-empanadas-ibague", "donde-desayunar-ibague", "tamal-tolimense-domicilio-ibague"],
     metaTitle: "Arepas en Ibagué: dónde comer, precios y barrios | Colcocina",
     metaDescription:
       "{n} lugares de arepas en Ibagué con precios del menú, barrio, horario y WhatsApp. Sin pagos por aparecer en la lista.",
@@ -418,6 +422,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Cafeterías de especialidad en Ibagué",
     searchPhrase: "cafeterías de especialidad en Ibagué",
     altLabel: "Café",
+    excludeSlugs: ["l-italiano-vu05"],
     related: ["mejores-arepas-ibague", "mejores-empanadas-ibague", "almuerzo-ejecutivo-economico-ibague"],
     metaTitle: "Cafeterías de especialidad en Ibagué: por barrio | Colcocina",
     metaDescription:
@@ -457,6 +462,69 @@ export const BLOG_POSTS: BlogPost[] = [
         note: "Cafetería-galería en el sector tradicional de Belén-Centenario, con carta sencilla de sándwiches y snacks en ambiente cultural. Punto de encuentro con buena actividad en redes.",
       },
     ],
+  },
+  {
+    slug: "mejores-hamburguesas-ibague",
+    citySlug: "ibague",
+    categorySlug: "hamburguesas",
+    categoryLabel: "Hamburguesas",
+    title: "Las mejores hamburguesas de Ibagué",
+    searchPhrase: "hamburguesas en Ibagué",
+    altLabel: "Hamburguesas",
+    priceQuestion: "¿Cuánto cuesta una hamburguesa en Ibagué?",
+    excludeSlugs: ["mr-potato-head-6ju8"],
+    related: ["mejores-perros-calientes-ibague", "mejores-salchipapas-ibague", "mejores-pizzerias-ibague"],
+    metaTitle: "Mejores hamburguesas en Ibagué: precios y domicilio",
+    metaDescription:
+      "{n} lugares de hamburguesas en Ibagué con precios del menú, barrio, horario, domicilio y WhatsApp. Sin pagos por aparecer en la lista.",
+    introBefore:
+      "Para comparar hamburguesas en Ibagué antes de pedir, esta guía reúne los lugares aprobados en el ",
+    introLinkText: "directorio de hamburguesas de Colcocina",
+    introAfter:
+      ", cada uno con su barrio, dirección, horario, platos con precio y contacto directo cuando el negocio ya los publicó. Los destacados aparecen primero y el resto sigue en orden alfabético; más abajo también los agrupamos por barrio. Los datos salen de las fichas de cada restaurante: si algo falta, es porque el negocio aún no lo ha registrado y preferimos dejarlo vacío antes que inventarlo. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado.",
+    picks: [],
+  },
+  {
+    slug: "mejores-pizzerias-ibague",
+    citySlug: "ibague",
+    categorySlug: "pizza",
+    categoryLabel: "Pizza",
+    title: "Las mejores pizzerías de Ibagué",
+    searchPhrase: "pizzerías en Ibagué",
+    altLabel: "Pizza",
+    priceQuestion: "¿Cuánto cuesta una pizza en Ibagué?",
+    priceItemPattern: "pizza|pizzeta",
+    related: ["mejores-hamburguesas-ibague", "mejores-perros-calientes-ibague", "mejores-salchipapas-ibague"],
+    metaTitle: "Mejores pizzerías en Ibagué: precios y barrios | Colcocina",
+    metaDescription:
+      "{n} lugares de pizza en Ibagué con precios del menú, barrio, horario, domicilio y WhatsApp. Sin pagos por aparecer en la lista.",
+    introBefore:
+      "Si buscas pizzerías en Ibagué, aquí tienes los lugares de pizza aprobados en el ",
+    introLinkText: "directorio de pizza de Colcocina",
+    introAfter:
+      ", cada uno con su barrio, dirección, horario, servicios (domicilio, para llevar o en el sitio) y platos con precio cuando el negocio ya los publicó. Primero van los destacados y luego el resto, en orden alfabético, y abajo puedes verlos agrupados por barrio para encontrar uno cerca de ti. Todo sale de las fichas de los restaurantes; lo que no está publicado simplemente no lo mostramos. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado: lo que ves es lo que hay, sin ranking patrocinado.",
+    picks: [],
+  },
+  {
+    slug: "donde-desayunar-ibague",
+    citySlug: "ibague",
+    categorySlug: "desayunos",
+    categoryLabel: "Desayunos",
+    title: "Dónde desayunar en Ibagué",
+    searchPhrase: "desayunos en Ibagué",
+    altLabel: "Desayunos",
+    priceQuestion: "¿Cuánto cuesta un desayuno en Ibagué?",
+    priceItemPattern: "desayuno|huevo|calentado|tamal|arepa|sandwich",
+    related: ["mejores-arepas-ibague", "tamal-tolimense-domicilio-ibague", "cafeterias-especialidad-ibague"],
+    metaTitle: "Dónde desayunar en Ibagué: precios y domicilio | Colcocina",
+    metaDescription:
+      "{n} lugares para desayunar en Ibagué con precios del menú, barrio, horario, domicilio y WhatsApp. Sin pagos por aparecer en la lista.",
+    introBefore:
+      "Para encontrar desayunos en Ibagué sin dar vueltas, esta guía reúne los lugares aprobados en el ",
+    introLinkText: "directorio de desayunos de Colcocina",
+    introAfter:
+      ", cada uno con su barrio, dirección, horario, servicios y platos con precio cuando el negocio ya los publicó. Los destacados aparecen primero y el resto sigue en orden alfabético; más abajo también los agrupamos por barrio. Los datos salen de las fichas de cada restaurante: si algo falta, es porque el negocio aún no lo ha registrado y preferimos dejarlo vacío antes que inventarlo. Ningún restaurante paga por aparecer aquí ni por salir mejor ubicado.",
+    picks: [],
   },
 ];
 

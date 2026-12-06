@@ -123,7 +123,10 @@ export const getGuideData = cache(async (citySlug: string, postSlug: string): Pr
   const category = await getCategoryBySlug(post.categorySlug);
   if (!category) return { places: [], neighborhoods: [], faqs: [] };
 
-  const listed = await getApprovedRestaurantsByCategory(category.id, city.name);
+  const excluded = new Set(post.excludeSlugs ?? []);
+  const listed = (await getApprovedRestaurantsByCategory(category.id, city.name)).filter(
+    (r) => !excluded.has(r.slug)
+  );
   // Featured first, then alphabetical: a fixed order, so the page (and its
   // ItemList markup) doesn't reshuffle every day like the category page.
   const byName = collator();
